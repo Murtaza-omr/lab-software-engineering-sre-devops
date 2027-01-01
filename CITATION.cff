@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 84 — Software Engineering, DevOps & Site Reliability Engineering Lab"
+abstract: "Bilingual interactive lab: SLO/error budgets, DORA, CI/CD queueing, reliability, COCOMO/function points, code quality, testing/canary, capacity/Erlang-C, strict incident CSV analysis, and lab-defined release risk. Simplified/educational models and synthetic data are labelled."
+authors:
+  - name: "Developer Mortada (المطور مرتضى)"
+    alias: "MURTAZA"
+version: "1.0.0"
+date-released: "2027-01-01"
+url: "https://murtaza-omr.github.io/lab-software-engineering-sre-devops/"
+license: MIT
+keywords:
+  - SRE
+  - DevOps
+  - software-engineering
+  - DORA
+  - error-budget
+  - queueing-theory
+  - COCOMO

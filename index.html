@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 84 — مختبر هندسة البرمجيات وDevOps وموثوقية الأنظمة (SRE) | Software Engineering, DevOps &amp; SRE Lab — المطور مرتضى</title>
+<meta name="description" content="مختبر تفاعلي ثنائي اللغة: SLO وميزانية الخطأ، DORA، خطوط CI/CD ونظرية الطوابير، الموثوقية، تقدير COCOMO ونقاط الوظيفة، جودة الكود، الاختبار والكاناري، السعة، تحليل الحوادث CSV، ومخاطر الإصدار. نماذج مبسطة/تعليمية موسومة والبيانات الاصطناعية موسومة.">
+<style>
+:root{--bg:#050b18;--card:rgba(13,27,48,.88);--line:rgba(56,189,248,.62);--txt:#e8f4ff;--mut:#9db8d2;--em:#34d399;--sky:#38bdf8;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -5%,rgba(167,139,250,.22),transparent 60%),radial-gradient(900px 550px at 5% 0%,rgba(52,211,153,.16),transparent 55%),var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px 130px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:90;background:#0b1e3a;color:var(--txt);border:2px solid var(--sky);border-radius:10px;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center}
+.skip:focus{top:10px}
+nav{position:sticky;top:8px;z-index:50;display:flex;gap:8px;align-items:center;background:rgba(8,18,36,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.brand{font-weight:900;white-space:nowrap;background:linear-gradient(90deg,#a7f3d0,var(--sky),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.navLinks{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.navLinks a{color:var(--mut);text-decoration:none;padding:10px 9px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:10px;font-size:.86rem}
+.navLinks a:hover{color:var(--txt);background:rgba(56,189,248,.12)}
+button,.btn{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:rgba(56,189,248,.14);color:var(--txt);padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:rgba(56,189,248,.26)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{position:relative;text-align:center;padding:52px 18px 34px;margin-top:18px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,rgba(16,42,74,.92),rgba(10,20,40,.88));box-shadow:0 0 60px rgba(56,189,248,.18),inset 0 0 80px rgba(167,139,250,.08);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(52,211,153,.14),transparent,rgba(167,139,250,.16),transparent);animation:spin 26s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero>*{position:relative}
+.eyebrow{letter-spacing:.14em;font-size:.8rem;color:var(--em);font-weight:800}
+h1{font-size:clamp(1.7rem,5vw,3rem);margin:.35em 0;line-height:1.25;background:linear-gradient(90deg,#a7f3d0,var(--sky) 55%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:820px;margin:8px auto}
+.pulseIcon{width:74px;height:74px;margin:0 auto;animation:float 3.2s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(52,211,153,.65))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.heartbeat{stroke-dasharray:240;stroke-dashoffset:240;animation:beat 2.6s linear infinite}
+@keyframes beat{to{stroke-dashoffset:-240}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.84rem;color:var(--mut);background:rgba(8,18,36,.6)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:22px;box-shadow:0 10px 34px rgba(0,0,0,.35),0 0 24px rgba(56,189,248,.07);backdrop-filter:blur(10px)}
+.card h2{margin:0 0 6px;font-size:1.35rem}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,rgba(52,211,153,.3),rgba(167,139,250,.3));border:1px solid var(--line);margin-inline-end:8px;font-size:1rem;vertical-align:middle}
+.sub{color:var(--mut);margin:4px 0 14px}
+.formula{direction:ltr;text-align:left;background:rgba(5,11,24,.75);border:1px dashed rgba(52,211,153,.45);border-radius:12px;padding:10px 14px;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;color:#a7f3d0;overflow-x:auto;white-space:nowrap;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:.9rem;color:var(--mut);font-weight:600}
+input,select,textarea{width:100%;margin-top:5px;min-height:44px;border-radius:11px;border:1px solid var(--line);background:rgba(5,11,24,.8);color:var(--txt);padding:10px 12px;font:inherit}
+textarea{min-height:110px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.86rem}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.94rem}
+th,td{border-bottom:1px solid rgba(56,189,248,.16);padding:9px 10px;text-align:start}
+th{color:var(--sky)}td.v{font-weight:800;color:#a7f3d0;direction:ltr;text-align:end;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.err{display:none;margin-top:12px;border:1px solid rgba(239,68,68,.6);background:rgba(239,68,68,.13);color:#fecaca;border-radius:12px;padding:10px 14px;font-weight:700}
+.err.show{display:block}
+.note{border-inline-start:4px solid var(--amber);background:rgba(251,191,36,.09);border-radius:10px;padding:9px 14px;color:#fde68a;font-size:.9rem;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:14px;background:linear-gradient(160deg,rgba(56,189,248,.13),rgba(167,139,250,.1));text-align:center;box-shadow:0 0 18px rgba(56,189,248,.12)}
+.kpi .val{font-size:1.45rem;font-weight:900;color:#a7f3d0;direction:ltr;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .lab{color:var(--mut);font-size:.82rem}
+canvas.chart{width:100%;height:210px;display:block;margin-top:14px;background:rgba(5,11,24,.6);border:1px solid rgba(56,189,248,.18);border-radius:14px}
+.log{max-height:150px;overflow:auto;background:rgba(5,11,24,.65);border:1px solid rgba(56,189,248,.18);border-radius:12px;padding:10px 14px;font-size:.86rem;color:var(--mut)}
+.log div{padding:2px 0;border-bottom:1px dashed rgba(56,189,248,.12)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+footer{margin-top:30px;text-align:center;color:var(--mut);border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--card)}
+footer a{color:var(--sky);text-decoration:none;font-weight:700;padding:10px 6px;display:inline-flex;min-height:44px;align-items:center}
+#sabounaBtn{position:fixed;bottom:20px;inset-inline-end:20px;z-index:80;width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 55%,#991b1b);box-shadow:0 10px 30px rgba(239,68,68,.5);cursor:pointer;padding:0}
+.eye{position:absolute;top:20px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+.eye.l{inset-inline-start:15px}.eye.r{inset-inline-end:15px}
+.pupil{position:absolute;width:7px;height:7px;border-radius:50%;background:#111;left:4px;top:6px}
+#sabounaPanel{position:fixed;bottom:100px;inset-inline-end:20px;z-index:81;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 130px));display:none;flex-direction:column;background:rgba(8,18,36,.97);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+#sabounaPanel.open{display:flex}
+#sabounaPanel header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:900}
+#chatLog{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.msg{border-radius:14px;padding:9px 13px;font-size:.92rem;max-width:92%;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:rgba(56,189,248,.25)}
+.msg.bot{align-self:flex-start;background:rgba(167,139,250,.2)}
+.sugg{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px;max-height:104px;overflow:auto;flex:none}
+.sugg button{font-size:.8rem;padding:8px 11px}
+.chatRow{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);flex:none}
+.chatRow input{margin:0}
+@media(max-width:640px){.wrap{padding:10px 10px 120px}.card{padding:16px}.brand{font-size:.85rem}th,td{padding:7px 6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}html{scroll-behavior:auto}.heartbeat{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<a class="skip" href="#dashboard" data-ar="تخطَّ إلى لوحة المؤشرات" data-en="Skip to dashboard">تخطَّ إلى لوحة المؤشرات</a>
+<div class="wrap">
+<nav aria-label="LAB 84">
+<span class="brand">LAB 84 · SRE/DevOps</span>
+<div class="navLinks" id="navLinks"></div>
+<button id="langBtn" type="button" aria-label="Switch language">English</button>
+</nav>
+
+<header class="hero">
+<svg class="pulseIcon" viewBox="0 0 100 100" role="img" aria-label="SRE pulse">
+<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="3" opacity=".7"/>
+<polyline class="heartbeat" points="12,52 34,52 42,30 52,72 60,44 66,52 88,52" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="eyebrow">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</div>
+<h1 data-ar="مختبر هندسة البرمجيات وDevOps وموثوقية الأنظمة (SRE)" data-en="Software Engineering, DevOps &amp; Site Reliability Engineering Lab">مختبر هندسة البرمجيات وDevOps وموثوقية الأنظمة (SRE)</h1>
+<p data-ar="عشر وحدات تفاعلية حقيقية الحساب: أهداف مستوى الخدمة وميزانية الخطأ، مقاييس DORA، طوابير خطوط CI/CD، الموثوقية والتوفر، تقدير الجهد، جودة الكود، الاختبار والكاناري، تخطيط السعة، تحليل الحوادث، ومخاطر الإصدار. كل رقم يُحسب مباشرة من مدخلاتك." data-en="Ten genuinely computed interactive modules: SLOs and error budgets, DORA metrics, CI/CD pipeline queueing, reliability and availability, effort estimation, code quality, testing and canary analysis, capacity planning, incident analysis, and release risk. Every number is computed live from your inputs.">عشر وحدات تفاعلية حقيقية الحساب: أهداف مستوى الخدمة وميزانية الخطأ، مقاييس DORA، طوابير خطوط CI/CD، الموثوقية والتوفر، تقدير الجهد، جودة الكود، الاختبار والكاناري، تخطيط السعة، تحليل الحوادث، ومخاطر الإصدار. كل رقم يُحسب مباشرة من مدخلاتك.</p>
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="المطور مرتضى / Developer Mortada">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA</p>
+<div class="chips">
+<span class="chip" data-ar="⚠ النماذج المبسطة/التعليمية موسومة صراحة" data-en="⚠ Simplified/educational models are explicitly labelled">⚠ النماذج المبسطة/التعليمية موسومة صراحة</span>
+<span class="chip" data-ar="البيانات الاصطناعية موسومة «اصطناعية»" data-en="Synthetic data is labelled “synthetic”">البيانات الاصطناعية موسومة «اصطناعية»</span>
+<span class="chip" data-ar="بلا بيانات وهمية تُقدَّم كحقيقية" data-en="No fake data presented as real">بلا بيانات وهمية تُقدَّم كحقيقية</span>
+</div>
+</header>
+
+<main>
+<section class="card" id="dashboard" aria-labelledby="dashboardTitle">
+<h2 id="dashboardTitle" data-ar="📊 لوحة المؤشرات الحية" data-en="📊 Live dashboard">📊 لوحة المؤشرات الحية</h2>
+<p class="sub" data-ar="مؤشرات محسوبة لحظياً من مدخلات الوحدات الحالية بالأسفل — تغيير مدخلات الوحدات يحدّث مؤشراتها في اللوحة والرسم فوراً." data-en="KPIs computed instantly from the current module inputs below — editing a module updates its dashboard KPIs and the chart at once.">مؤشرات محسوبة لحظياً من مدخلات الوحدات الحالية بالأسفل — تغيير مدخلات الوحدات يحدّث مؤشراتها في اللوحة والرسم فوراً.</p>
+<div class="kpis" id="kpis"></div>
+<canvas class="chart" id="dashChart" role="img" aria-label="رسم لوحة المؤشرات" tabindex="0"></canvas>
+<div class="row">
+<button type="button" id="exportCsv" data-ar="⬇ تصدير النتائج CSV" data-en="⬇ Export results CSV">⬇ تصدير النتائج CSV</button>
+<button type="button" id="exportJson" data-ar="⬇ تصدير النتائج JSON" data-en="⬇ Export results JSON">⬇ تصدير النتائج JSON</button>
+</div>
+<h3 data-ar="سجل الأحداث (إجراءاتك الحقيقية)" data-en="Event log (your real actions)">سجل الأحداث (إجراءاتك الحقيقية)</h3>
+<div class="log" id="eventLog" aria-live="polite" tabindex="0" aria-label="سجل الأحداث"></div>
+</section>
+<div id="modules"></div>
+
+<section class="card" id="refs" aria-labelledby="refsTitle">
+<h2 id="refsTitle" data-ar="📚 المعادلات والمراجع وحدود النماذج" data-en="📚 Equations, references &amp; model limits">📚 المعادلات والمراجع وحدود النماذج</h2>
+<ul>
+<li data-ar="SRE وميزانية الخطأ ومعدل الاحتراق: Beyer et al., Site Reliability Engineering (Google, O'Reilly 2016)؛ عتبات التنبيه متعدد النوافذ 14.4×/ساعة و6×/6 ساعات مرجعية من كتاب SRE Workbook (2018)." data-en="SRE, error budgets and burn rate: Beyer et al., Site Reliability Engineering (Google, O'Reilly 2016); multi-window alert thresholds 14.4×/1h and 6×/6h are reference values from the SRE Workbook (2018).">SRE وميزانية الخطأ ومعدل الاحتراق: Beyer et al., Site Reliability Engineering (Google, O'Reilly 2016)؛ عتبات التنبيه متعدد النوافذ 14.4×/ساعة و6×/6 ساعات مرجعية من كتاب SRE Workbook (2018).</li>
+<li data-ar="DORA: Forsgren, Humble &amp; Kim, Accelerate (2018) وتقارير State of DevOps؛ العتبات هنا تعليمية تقريبية وليست تصنيفاً رسمياً حديثاً." data-en="DORA: Forsgren, Humble &amp; Kim, Accelerate (2018) and State of DevOps reports; thresholds here are educational approximations, not an official current classification.">DORA: Forsgren, Humble &amp; Kim, Accelerate (2018) وتقارير State of DevOps؛ العتبات هنا تعليمية تقريبية وليست تصنيفاً رسمياً حديثاً.</li>
+<li data-ar="نظرية الطوابير وقانون ليتل: Little (1961)؛ نموذج M/M/1 وErlang-C يفترضان وصولاً بواسونياً وخدمة أسّية — تقريب تعليمي لخطوط CI/CD الحقيقية." data-en="Queueing theory and Little's law: Little (1961); M/M/1 and Erlang-C assume Poisson arrivals and exponential service — an educational approximation for real CI/CD pipelines.">نظرية الطوابير وقانون ليتل: Little (1961)؛ نموذج M/M/1 وErlang-C يفترضان وصولاً بواسونياً وخدمة أسّية — تقريب تعليمي لخطوط CI/CD الحقيقية.</li>
+<li data-ar="COCOMO الأساسي: Boehm, Software Engineering Economics (1981) — نموذج مبسط تاريخي؛ لا يستخدمه أحد اليوم لتقدير تعاقدي دقيق." data-en="Basic COCOMO: Boehm, Software Engineering Economics (1981) — a simplified historical model; not used today for precise contractual estimation.">COCOMO الأساسي: Boehm, Software Engineering Economics (1981) — نموذج مبسط تاريخي؛ لا يستخدمه أحد اليوم لتقدير تعاقدي دقيق.</li>
+<li data-ar="نقاط الوظيفة: Albrecht (1979) وIFPUG؛ الأوزان هنا متوسطات مبسطة. التعقيد الحلقي: McCabe (1976). مقاييس Halstead (1977). مؤشر قابلية الصيانة: صيغة مبسطة شائعة (Oman &amp; Hagemeister) وتختلف بين الأدوات." data-en="Function points: Albrecht (1979) and IFPUG; weights here are simplified averages. Cyclomatic complexity: McCabe (1976). Halstead metrics (1977). Maintainability index: a common simplified formula (Oman &amp; Hagemeister); variants differ between tools.">نقاط الوظيفة: Albrecht (1979) وIFPUG؛ الأوزان هنا متوسطات مبسطة. التعقيد الحلقي: McCabe (1976). مقاييس Halstead (1977). مؤشر قابلية الصيانة: صيغة مبسطة شائعة (Oman &amp; Hagemeister) وتختلف بين الأدوات.</li>
+<li data-ar="اختبار نسبتين وحجم العينة: تقريب طبيعي موسوم (اختبار z بالمجمّع لاختبار النسبتين)؛ عند معدلات خطأ صغيرة جداً أو عينات صغيرة يلزم اختبار دقيق. درجة مخاطر الإصدار معرّفة داخل هذا المختبر فقط وليست معياراً صناعياً." data-en="Two-proportion test and sample size: labelled normal approximation (pooled score z-test for the two proportions); very small error rates or samples need exact tests. The release-risk score is defined inside this lab only, not an industry standard.">اختبار نسبتين وحجم العينة: تقريب طبيعي موسوم (اختبار z بالمجمّع لاختبار النسبتين)؛ عند معدلات خطأ صغيرة جداً أو عينات صغيرة يلزم اختبار دقيق. درجة مخاطر الإصدار معرّفة داخل هذا المختبر فقط وليست معياراً صناعياً.</li>
+<li data-ar="الموثوقية k-of-n: توزيع ذو حدين دقيق بافتراض مكونات متماثلة مستقلة؛ الأعطال المشتركة السبب غير ممثلة." data-en="k-of-n reliability: exact binomial under identical independent components; common-cause failures are not modelled.">الموثوقية k-of-n: توزيع ذو حدين دقيق بافتراض مكونات متماثلة مستقلة؛ الأعطال المشتركة السبب غير ممثلة.</li>
+</ul>
+</section>
+</main>
+
+<footer>
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="المطور مرتضى / Developer Mortada">المطور مرتضى / Developer Mortada</strong></p>
+<p>MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 84</p>
+<p>
+<a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> ·
+<a href="tel:+17633422732" dir="ltr">+17633422732</a> ·
+<a href="tel:+447576061496" dir="ltr">+447576061496</a>
+</p>
+<p data-ar="مختبر تعليمي — النماذج المبسطة موسومة، والبيانات الاصطناعية موسومة، ولا تُقدَّم أي بيانات وهمية على أنها حقيقية." data-en="Educational lab — simplified models are labelled, synthetic data is labelled, and no fake data is presented as real.">مختبر تعليمي — النماذج المبسطة موسومة، والبيانات الاصطناعية موسومة، ولا تُقدَّم أي بيانات وهمية على أنها حقيقية.</p>
+</footer>
+</div>
+
+<button id="sabounaBtn" type="button" aria-label="صابونة AI" aria-expanded="false" aria-controls="sabounaPanel">
+<span class="eye l"><span class="pupil"></span></span>
+<span class="eye r"><span class="pupil"></span></span>
+</button>
+<section id="sabounaPanel" aria-label="صابونة AI">
+<header><span>صابونة AI</span><button type="button" id="sabClose" aria-label="Close">✕</button></header>
+<div id="chatLog" aria-live="polite" tabindex="0" aria-label="محادثة صابونة"></div>
+<div class="sugg" id="sugg"></div>
+<div class="chatRow">
+<input id="chatInput" type="text" autocomplete="off" aria-label="اسأل صابونة">
+<button type="button" id="chatSend" data-ar="إرسال" data-en="Send">إرسال</button>
+</div>
+</section>
+<script>
+"use strict";
+/* ===== LAB 84 pure calculations (exposed for testing) ===== */
+function fin(x){return typeof x==="number"&&isFinite(x);}
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);
+var y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+return s*y;}
+function normCdf(z){return 0.5*(1+erf(z/Math.SQRT2));}
+function binom(n,k){if(k<0||k>n)return 0;k=Math.min(k,n-k);var r=1;for(var i=0;i<k;i++)r=r*(n-i)/(i+1);return r;}
+
+function calcSLO(o){
+  if(!fin(o.target)||o.target<=0||o.target>=100)throw new Error("target");
+  if(!fin(o.windowDays)||o.windowDays<=0||o.windowDays>36500)throw new Error("window");
+  if(!Number.isInteger(o.good)||!Number.isInteger(o.total)||o.good<0||o.total<=0||o.good>o.total||o.total>1e15)throw new Error("events");
+  if(!fin(o.err1h)||o.err1h<0||o.err1h>100||!fin(o.err6h)||o.err6h<0||o.err6h>100)throw new Error("rates");
+  var allowedErr=(100-o.target)/100;
+  var allowedDowntimeMin=allowedErr*o.windowDays*1440;
+  var observed=o.good/o.total, obsErr=1-observed;
+  var consumed=obsErr/allowedErr*100, remaining=100-consumed;
+  var burn=obsErr/allowedErr;
+  var burn1h=(o.err1h/100)/allowedErr, burn6h=(o.err6h/100)/allowedErr;
+  var EPS=1e-9;var alert=(burn1h>=14.4*(1-EPS)&&burn6h>=6*(1-EPS))?"page":(burn>1+EPS||burn1h>=2*(1-EPS))?"warn":"ok";
+  return {allowedDowntimeMin:allowedDowntimeMin,observedAvailabilityPct:observed*100,
+    observedErrorPct:obsErr*100,budgetConsumedPct:consumed,budgetRemainingPct:remaining,
+    burnRate:burn,burn1h:burn1h,burn6h:burn6h,alert:alert,
+    remainingDowntimeMin:allowedDowntimeMin*(remaining/100)};
+}
+function doraClass(v,t){ /* t ascending thresholds elite/high/medium, lower-is-better unless flag */
+  return v;}
+function classifyLow(v,e,h,m){return v<=e?4:v<=h?3:v<=m?2:1;}
+function classifyHigh(v,e,h,m){return v>=e?4:v>=h?3:v>=m?2:1;}
+var DORA_NAMES=["","Low","Medium","High","Elite"];
+function calcDORA(o){
+  if(!fin(o.deploysPerWeek)||o.deploysPerWeek<0)throw new Error("deploys");
+  if(!fin(o.leadTimeH)||o.leadTimeH<0)throw new Error("lead");
+  if(!fin(o.cfrPct)||o.cfrPct<0||o.cfrPct>100)throw new Error("cfr");
+  if(!fin(o.mttrH)||o.mttrH<0)throw new Error("mttr");
+  var s={deploy:classifyHigh(o.deploysPerWeek,14,7,1),
+         lead:classifyLow(o.leadTimeH,1,24,168),
+         cfr:classifyLow(o.cfrPct,5,15,30),
+         mttr:classifyLow(o.mttrH,1,24,168)};
+  var avg=(s.deploy+s.lead+s.cfr+s.mttr)/4;
+  var overall=Math.max(1,Math.min(4,Math.round(avg)));
+  return {scores:s,classes:{deploy:DORA_NAMES[s.deploy],lead:DORA_NAMES[s.lead],
+    cfr:DORA_NAMES[s.cfr],mttr:DORA_NAMES[s.mttr]},averageScore:avg,overall:DORA_NAMES[overall]};
+}
+function parseStages(text){
+  var lines=String(text).split(/\r?\n/).filter(function(l){return l.trim()!=="";});
+  if(!lines.length)throw new Error("stages-empty");
+  if(lines.length>30)throw new Error("stages-many");
+  return lines.map(function(l,i){
+    var p=l.split(",").map(function(s){return s.trim();});
+    if(p.length!==3||!p[0]||p[0].length>80)throw new Error("stage-line-"+(i+1));
+    if(!/^\d+(\.\d+)?$/.test(p[1])||!/^\d+$/.test(p[2]))throw new Error("stage-num-"+(i+1));
+    var min=Number(p[1]),run=Number(p[2]);
+    if(!fin(min)||min<0.001||min>100000)throw new Error("stage-min-"+(i+1));
+    if(!Number.isInteger(run)||run<1||run>1000)throw new Error("stage-run-"+(i+1));
+    return {name:p[0],minutes:min,runners:run,effective:min/run};
+  });
+}
+function calcPipeline(stages,demandPerDay){
+  if(!stages||!stages.length)throw new Error("stages");
+  if(!fin(demandPerDay)||demandPerDay<0)throw new Error("demand");
+  var lead=stages.reduce(function(a,s){return a+s.minutes;},0);
+  var bn=stages.reduce(function(a,s){return s.effective>a.effective?s:a;},stages[0]);
+  var throughputPerDay=1440/bn.effective;
+  var utilizationPct=demandPerDay*bn.effective/1440*100;
+  var wip=(throughputPerDay/1440)*lead; /* Little: L = lambda * W */
+  if(!fin(throughputPerDay)||!fin(utilizationPct)||!fin(wip))throw new Error("pipeline-range");
+  return {leadTimeMin:lead,bottleneck:bn.name,bottleneckEffectiveMin:bn.effective,
+    throughputPerDay:throughputPerDay,utilizationPct:utilizationPct,wipAtMaxThroughput:wip,
+    stageCount:stages.length};
+}
+function calcMM1(lambda,mu){
+  if(!fin(lambda)||lambda<0||!fin(mu)||mu<=0)throw new Error("rates");
+  var rho=lambda/mu;
+  if(rho>=1)throw new Error("unstable");
+  var out={rho:rho,L:rho/(1-rho),Lq:rho*rho/(1-rho),W:1/(mu-lambda),Wq:rho/(mu-lambda)};
+  if(!fin(out.L)||!fin(out.W)||!fin(out.Wq))throw new Error("mm1-range");
+  return out;
+}
+function calcAvailability(o){
+  if(!fin(o.mtbfH)||o.mtbfH<=0||!fin(o.mttrH)||o.mttrH<0)throw new Error("mtbf");
+  var a=1/(1+o.mttrH/o.mtbfH); /* overflow-safe form of MTBF/(MTBF+MTTR) */
+  return {availability:a,availabilityPct:a*100,downtimePerYearH:(1-a)*8760,
+    downtimePerMonthMin:(1-a)*30*1440};
+}
+function parsePctList(text){
+  var parts=String(text).split(",").map(function(s){return s.trim();});
+  if(!parts.length||parts.length>50||parts.some(function(s){return s==="";}))throw new Error("list");
+  return parts.map(function(p){
+    if(!/^\d+(\.\d+)?$/.test(p))throw new Error("pct");
+    var v=Number(p);
+    if(!fin(v)||v<0||v>100)throw new Error("pct");
+    return v/100;});
+}
+function checkAvailList(list){
+  if(!Array.isArray(list)||!list.length||list.length>50||
+     list.some(function(p){return !fin(p)||p<0||p>1;}))throw new Error("avail-list");
+  return list;}
+function seriesAvail(list){return checkAvailList(list).reduce(function(a,p){return a*p;},1);}
+function parallelAvail(list){return 1-checkAvailList(list).reduce(function(a,p){return a*(1-p);},1);}
+function kOfN(k,n,p){
+  if(!Number.isInteger(k)||!Number.isInteger(n)||k<1||n<1||k>n||n>200)throw new Error("kn");
+  if(!fin(p)||p<0||p>1)throw new Error("p");
+  var s=0;for(var i=k;i<=n;i++)s+=binom(n,i)*Math.pow(p,i)*Math.pow(1-p,n-i);
+  return Math.min(1,Math.max(0,s));
+}
+var COCOMO={organic:{a:2.4,b:1.05,c:2.5,d:0.38},
+  semidetached:{a:3.0,b:1.12,c:2.5,d:0.35},
+  embedded:{a:3.6,b:1.20,c:2.5,d:0.32}};
+function calcCOCOMO(mode,kloc){
+  if(!Object.prototype.hasOwnProperty.call(COCOMO,mode))throw new Error("mode");
+  var m=COCOMO[mode];
+  if(!fin(kloc)||kloc<=0||kloc>100000)throw new Error("kloc");
+  var effort=m.a*Math.pow(kloc,m.b);
+  var duration=m.c*Math.pow(effort,m.d);
+  return {effortPM:effort,durationMonths:duration,avgStaff:effort/duration,params:{a:m.a,b:m.b,c:m.c,d:m.d}};
+}
+function calcFunctionPoints(o){
+  var w={ei:4,eo:5,eq:4,ilf:10,eif:7};var ufp=0;
+  for(var k in w){var v=o[k];
+    if(!Number.isInteger(v)||v<0||v>100000)throw new Error("fp-"+k);
+    ufp+=v*w[k];}
+  if(!Number.isInteger(o.gsc)||o.gsc<0||o.gsc>70)throw new Error("gsc");
+  var vaf=0.65+0.01*o.gsc;
+  return {ufp:ufp,vaf:vaf,adjustedFP:ufp*vaf,weights:w};
+}
+function calcCyclomatic(o){
+  if(o.mode==="graph"){
+    if(![o.edges,o.nodes,o.components].every(function(v){return Number.isInteger(v)&&v>=0&&v<=10000000;}))throw new Error("graph");
+    if(o.nodes<1||o.components<1||o.components>o.nodes)throw new Error("graph");
+    var cc=o.edges-o.nodes+2*o.components;
+    if(cc<1)throw new Error("graph-result");
+    return {complexity:cc};
+  }
+  if(!Number.isInteger(o.decisions)||o.decisions<0||o.decisions>10000000)throw new Error("decisions");
+  return {complexity:o.decisions+1};
+}
+function calcHalstead(o){
+  var ks=["n1","n2","N1","N2"];
+  for(var i=0;i<ks.length;i++){var v=o[ks[i]];
+    if(!Number.isInteger(v)||v<=0||v>1000000000)throw new Error("halstead-"+ks[i]);}
+  if(o.N1<o.n1||o.N2<o.n2)throw new Error("halstead-total<distinct");
+  var vocab=o.n1+o.n2,length=o.N1+o.N2;
+  if(vocab<2)throw new Error("vocab");
+  var volume=length*Math.log2(vocab);
+  var difficulty=(o.n1/2)*(o.N2/o.n2);
+  var effort=difficulty*volume;
+  return {vocabulary:vocab,length:length,volume:volume,difficulty:difficulty,
+    effort:effort,timeSecApprox:effort/18,bugsApprox:volume/3000};
+}
+function calcQuality(o){
+  if(!Number.isInteger(o.defects)||o.defects<0||o.defects>1000000000||!fin(o.kloc)||o.kloc<=0)throw new Error("defects");
+  if(!Number.isInteger(o.loc)||o.loc<1||o.loc>1000000000||!fin(o.commentPct)||o.commentPct<0||o.commentPct>100)throw new Error("loc");
+  if(!fin(o.volume)||o.volume<=0||!fin(o.cc)||o.cc<1)throw new Error("mi-inputs");
+  /* comment % converted to radians before the sine (radon/SEI variant),
+     so the comment term rises monotonically instead of oscillating */
+  var mi=171-5.2*Math.log(o.volume)-0.23*o.cc-16.2*Math.log(o.loc)
+         +50*Math.sin(Math.sqrt(2.4*o.commentPct*Math.PI/180));
+  if(!fin(mi)||!fin(o.defects/o.kloc))throw new Error("quality-range");
+  return {defectDensityPerKLOC:o.defects/o.kloc,maintainabilityIndex:mi,
+    miBand:mi>=85?"high":mi>=65?"moderate":"low"};
+}
+function ratioPct(num,den,label){
+  if(!Number.isInteger(num)||!Number.isInteger(den)||num<0||den<=0||num>den)throw new Error(label);
+  return num/den*100;
+}
+function calcTesting(o){
+  var stmt=ratioPct(o.stmtCovered,o.stmtTotal,"stmt");
+  var branch=ratioPct(o.branchCovered,o.branchTotal,"branch");
+  var mutation=ratioPct(o.mutantsKilled,o.mutantsTotal,"mutation");
+  if(!Number.isInteger(o.foundBefore)||!Number.isInteger(o.foundAfter)||
+     o.foundBefore<0||o.foundAfter<0)throw new Error("dre");
+  var dre=ratioPct(o.foundBefore,o.foundBefore+o.foundAfter,"dre");
+  return {statementCoveragePct:stmt,branchCoveragePct:branch,mutationScorePct:mutation,
+    defectRemovalEfficiencyPct:dre};
+}
+function calcTwoProportion(o){
+  if(![o.x1,o.n1,o.x2,o.n2].every(function(v){return Number.isInteger(v)&&v>=0;}))throw new Error("counts");
+  if(o.n1<=0||o.n2<=0||o.x1>o.n1||o.x2>o.n2||o.n1>1e12||o.n2>1e12)throw new Error("counts");
+  var p1=o.x1/o.n1,p2=o.x2/o.n2;
+  var pooled=(o.x1+o.x2)/(o.n1+o.n2);
+  if(!fin(pooled)||pooled<=0||pooled>=1)throw new Error("pooled");
+  var se=Math.sqrt(pooled*(1-pooled)*(1/o.n1+1/o.n2));
+  var z=(p2-p1)/se;
+  var pValue=2*(1-normCdf(Math.abs(z)));
+  if(!fin(se)||se<=0||!fin(z)||!fin(pValue))throw new Error("canary-range");
+  return {controlRatePct:p1*100,canaryRatePct:p2*100,diffPp:(p2-p1)*100,
+    z:z,pValue:pValue,significant05:pValue<0.05};
+}
+function calcSampleSize(o){
+  if(!fin(o.baselinePct)||o.baselinePct<=0||o.baselinePct>=100)throw new Error("baseline");
+  if(!fin(o.mdePp)||o.mdePp<=0)throw new Error("mde");
+  var p1=o.baselinePct/100,p2=p1+o.mdePp/100;
+  if(p2>=1)throw new Error("mde-range");
+  var zBeta=o.power===90?1.2816:o.power===80?0.8416:null;
+  if(zBeta===null)throw new Error("power");
+  var zAlpha=1.96;
+  var n=Math.pow(zAlpha+zBeta,2)*(p1*(1-p1)+p2*(1-p2))/Math.pow(p2-p1,2);
+  if(!fin(n)||n>1e15)throw new Error("sample-range");
+  return {perGroup:Math.ceil(n),total:2*Math.ceil(n)};
+}
+function erlangC(c,a){
+  /* a = offered load (erlangs), rho=a/c must be <1 */
+  if(!Number.isInteger(c)||c<1||c>1000000||!fin(a)||a<0)throw new Error("erlang-input");
+  var rho=a/c;if(rho>=1)throw new Error("unstable");
+  var b=1;for(var i=1;i<=c;i++)b=(a*b)/(i+a*b); /* Erlang B recursion */
+  var pw=b/(1-rho*(1-b));
+  return pw;
+}
+function calcCapacity(o){
+  if(!fin(o.rps)||o.rps<0||!fin(o.latencyMs)||o.latencyMs<0)throw new Error("traffic");
+  if(!fin(o.perReplicaRps)||o.perReplicaRps<=0)throw new Error("replica");
+  if(!fin(o.targetUtilPct)||o.targetUtilPct<=0||o.targetUtilPct>100)throw new Error("util");
+  if(!fin(o.costPerReplica)||o.costPerReplica<0)throw new Error("cost");
+  var concurrency=o.rps*o.latencyMs/1000;
+  var effective=o.perReplicaRps*o.targetUtilPct/100;
+  if(!fin(concurrency)||!fin(effective)||effective<=0)throw new Error("capacity-range");
+  var replicas=Math.max(1,Math.ceil((o.rps/effective)*(1-1e-12)));
+  if(!fin(replicas)||replicas>1000000)throw new Error("replicas-cap (max 1000000)");
+  var headroomPct=o.rps>0?Math.max(0,(replicas*effective-o.rps)/o.rps*100):0;
+  var a=o.rps/o.perReplicaRps, rho=a/replicas;
+  var waitMs=null,pw=null;
+  if(rho<1-1e-12&&o.rps>0){pw=erlangC(replicas,a);
+    waitMs=pw/(replicas*o.perReplicaRps-o.rps)*1000;
+    if(!fin(waitMs))throw new Error("capacity-range");}
+  if(!fin(headroomPct)||!fin(replicas*o.costPerReplica))throw new Error("capacity-range");
+  return {concurrency:concurrency,replicas:replicas,effectivePerReplica:effective,
+    headroomPct:headroomPct,monthlyCost:replicas*o.costPerReplica,
+    utilizationPct:rho*100,erlangCWaitProb:pw,queueWaitMs:waitMs};
+}
+function parseIncidentCSV(text){
+  if(String(text).length>262144)throw new Error("too-large (max 256KB)");
+  var raw=String(text).replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  var lines=raw.split("\n");
+  while(lines.length&&lines[lines.length-1]==="")lines.pop();
+  if(!lines.length)throw new Error("empty");
+  if(lines[0]!=="duration_min,severity,resolved")
+    throw new Error("header: expected exact duration_min,severity,resolved");
+  var rows=[],errors=[];
+  if(lines.length-1>500)throw new Error("too-many-rows (cap 500)");
+  for(var i=1;i<lines.length;i++){
+    var ln=i+1,p=lines[i].split(",");
+    if(p.length!==3){errors.push("line "+ln+": expected 3 columns");continue;}
+    var d=p[0],sev=p[1],res=p[2];
+    if(!/^\d+(\.\d+)?$/.test(d)){errors.push("line "+ln+": duration_min must be a plain positive number");continue;}
+    var dur=Number(d);
+    if(!(dur>0&&dur<=100000)){errors.push("line "+ln+": duration_min out of range (0,100000]");continue;}
+    if(["SEV1","SEV2","SEV3","SEV4"].indexOf(sev)<0){errors.push("line "+ln+": severity must be SEV1..SEV4");continue;}
+    if(res!=="true"&&res!=="false"){errors.push("line "+ln+": resolved must be true or false");continue;}
+    rows.push({durationMin:dur,severity:sev,resolved:res==="true"});
+  }
+  if(errors.length){var e=new Error(errors.join(" | "));e.rowErrors=errors;throw e;}
+  if(!rows.length)throw new Error("no data rows");
+  return rows;
+}
+function incidentStats(rows,windowDays){
+  if(!Array.isArray(rows)||!rows.length||rows.length>500)throw new Error("rows");
+  rows.forEach(function(r){
+    if(!r||!fin(r.durationMin)||r.durationMin<=0||r.durationMin>100000||
+       ["SEV1","SEV2","SEV3","SEV4"].indexOf(r.severity)<0||
+       typeof r.resolved!=="boolean")throw new Error("row-invalid");});
+  if(!fin(windowDays)||windowDays<=0||windowDays>36500)throw new Error("window");
+  var durs=rows.map(function(r){return r.durationMin;}).sort(function(a,b){return a-b;});
+  var total=durs.reduce(function(a,b){return a+b;},0);
+  var mean=total/durs.length;
+  var median=durs.length%2?durs[(durs.length-1)/2]
+    :(durs[durs.length/2-1]+durs[durs.length/2])/2;
+  var p95=durs[Math.max(0,Math.ceil(0.95*durs.length)-1)];
+  var by={SEV1:0,SEV2:0,SEV3:0,SEV4:0},unresolved=0;
+  rows.forEach(function(r){by[r.severity]++;if(!r.resolved)unresolved++;});
+  var windowMin=windowDays*1440;
+  if(total>windowMin)throw new Error("downtime-exceeds-window");
+  return {count:rows.length,mttrMeanMin:mean,mttrMedianMin:median,p95Min:p95,
+    bySeverity:by,unresolved:unresolved,totalDowntimeMin:total,
+    availabilityPct:(1-total/windowMin)*100};
+}
+function calcReleaseRisk(o){
+  if(!Number.isInteger(o.changeLines)||o.changeLines<0)throw new Error("size");
+  if(!fin(o.coveragePct)||o.coveragePct<0||o.coveragePct>100)throw new Error("coverage");
+  if(!fin(o.cfrPct)||o.cfrPct<0||o.cfrPct>100)throw new Error("cfr");
+  if(!fin(o.budgetRemainingPct)||o.budgetRemainingPct>100)throw new Error("budget"); /* any negative budget saturates the component */
+  var size=Math.min(30,o.changeLines/50);
+  var cov=(100-o.coveragePct)*0.30;
+  var cfr=Math.min(20,o.cfrPct*0.8);
+  var budget=o.budgetRemainingPct>=50?0:Math.min(20,(50-o.budgetRemainingPct)*0.4);
+  var score=size+cov+cfr+budget;
+  var band=score<25?"low":score<50?"moderate":score<75?"high":"freeze";
+  return {score:score,band:band,components:{size:size,coverage:cov,cfr:cfr,budget:budget}};
+}
+window.LAB84={calcSLO:calcSLO,calcDORA:calcDORA,parseStages:parseStages,
+  calcPipeline:calcPipeline,calcMM1:calcMM1,calcAvailability:calcAvailability,
+  parsePctList:parsePctList,seriesAvail:seriesAvail,parallelAvail:parallelAvail,
+  kOfN:kOfN,calcCOCOMO:calcCOCOMO,calcFunctionPoints:calcFunctionPoints,
+  calcCyclomatic:calcCyclomatic,calcHalstead:calcHalstead,calcQuality:calcQuality,
+  calcTesting:calcTesting,calcTwoProportion:calcTwoProportion,
+  calcSampleSize:calcSampleSize,erlangC:erlangC,calcCapacity:calcCapacity,
+  parseIncidentCSV:parseIncidentCSV,incidentStats:incidentStats,
+  calcReleaseRisk:calcReleaseRisk,normCdf:normCdf,binom:binom};
+</script>
+<script>
+"use strict";
+var lang="ar";
+function L(ar,en){return lang==="ar"?ar:en;}
+function fmt(x,d){if(x===null||x===undefined||!isFinite(x))return "—";
+  var out=Number(x).toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d,minimumFractionDigits:0});
+  return parseFloat(out.replace(/,/g,""))===0?out.replace("-",""):out;}
+function className(name){var ar={Low:"منخفض",Medium:"متوسط",High:"عالٍ",Elite:"نخبة",
+  low:"منخفضة",moderate:"متوسطة",high:"عالية",freeze:"تجميد"};
+  return lang==="ar"&&ar[name]?ar[name]+" ("+name+")":name;}
+function $(id){return document.getElementById(id);}
+var results={}, moduleErrors={}, logEntries=[];
+function renderLog(){var el=$("eventLog");if(!el)return;el.innerHTML="";
+  logEntries.forEach(function(e){var d=document.createElement("div");
+    d.textContent=e.time+" — "+L(e.ar,e.en);el.appendChild(d);});}
+function logEvent(ar,en){
+  logEntries.unshift({time:new Date().toLocaleTimeString("en-GB"),ar:ar,en:en});
+  if(logEntries.length>40)logEntries.length=40;
+  renderLog();}
+
+var SAMPLE_CSV="duration_min,severity,resolved\n42,SEV2,true\n18,SEV3,true\n125,SEV1,true\n9,SEV4,true\n67,SEV2,true\n25,SEV3,false\n54,SEV2,true\n12,SEV4,true";
+
+var MODULES=[
+{id:"m1",icon:"🎯",ar:"SLO وميزانية الخطأ ومعدل الاحتراق",en:"SLO, error budget & burn rate",
+ subAr:"هدف مستوى خدمة على نافذة زمنية، مع أحداث جيدة/كلية ومعدلات خطأ قصيرة النافذة لتنبيهات الاحتراق متعددة النوافذ (مرجعية SRE Workbook).",
+ subEn:"A service-level objective over a window, with good/total events and short-window error rates for multi-window burn alerts (SRE Workbook reference).",
+ formula:"allowedDowntime = (1 − SLO) × window;  burn = observedErrorRate / allowedErrorRate",
+ fields:[
+  {id:"target",ar:"هدف SLO %",en:"SLO target %",v:99.9},
+  {id:"windowDays",ar:"النافذة (أيام)",en:"Window (days)",v:30},
+  {id:"good",ar:"أحداث جيدة",en:"Good events",v:998500},
+  {id:"total",ar:"كل الأحداث",en:"Total events",v:1000000},
+  {id:"err1h",ar:"معدل خطأ آخر ساعة %",en:"Error rate last 1h %",v:1.44},
+  {id:"err6h",ar:"معدل خطأ آخر 6 ساعات %",en:"Error rate last 6h %",v:0.6}],
+ compute:function(v){var r=LAB84.calcSLO(v);return{out:r,rows:[
+   ["التوفر المرصود %","Observed availability %",fmt(r.observedAvailabilityPct,4)],
+   ["معدل الخطأ المرصود %","Observed error rate %",fmt(r.observedErrorPct,4)],
+   ["التوقف المسموح (دقيقة)","Allowed downtime (min)",fmt(r.allowedDowntimeMin)],
+   ["الميزانية المستهلكة %","Budget consumed %",fmt(r.budgetConsumedPct)],
+   ["الميزانية المتبقية %","Budget remaining %",fmt(r.budgetRemainingPct)],
+   ["التوقف المتبقي (دقيقة)","Remaining downtime (min)",fmt(r.remainingDowntimeMin)],
+   ["معدل الاحتراق (النافذة)","Burn rate (window)",fmt(r.burnRate)+"×"],
+   ["احتراق ساعة / 6 ساعات","Burn 1h / 6h",fmt(r.burn1h)+"× / "+fmt(r.burn6h)+"×"],
+   ["حالة التنبيه","Alert state",r.alert==="page"?L("🔴 استدعاء فوري (page)","🔴 Page now"):r.alert==="warn"?L("🟠 تحذير","🟠 Warning"):L("🟢 طبيعي","🟢 OK")]],
+  chart:{labels:[L("مستهلكة","Consumed"),L("متبقية","Remaining")],values:[Math.max(0,r.budgetConsumedPct),Math.max(0,r.budgetRemainingPct)]}};}},
+
+{id:"m2",icon:"🚀",ar:"مقاييس DORA الأربعة",en:"The four DORA metrics",
+ subAr:"تكرار النشر، زمن التنفيذ، نسبة فشل التغيير، وزمن الاستعادة. العتبات تعليمية تقريبية موسومة — ليست تصنيفاً رسمياً حديثاً من DORA.",
+ subEn:"Deployment frequency, lead time, change failure rate and time to restore. Thresholds are labelled educational approximations — not an official current DORA classification.",
+ formula:"Elite/High/Medium/Low per metric (educational thresholds); overall = rounded mean score",
+ noteAr:"⚠ عتبات تعليمية تقريبية (Elite/High/Medium): نشر ≥14/≥7/≥1 أسبوعياً، تنفيذ ≤1/≤24/≤168 ساعة، فشل تغيير ≤5/≤15/≤30%، استعادة ≤1/≤24/≤168 ساعة.",
+ noteEn:"⚠ Educational approximate thresholds (Elite/High/Medium): deploys ≥14/≥7/≥1 per week, lead ≤1/≤24/≤168h, CFR ≤5/≤15/≤30%, restore ≤1/≤24/≤168h.",
+ fields:[
+  {id:"deploysPerWeek",ar:"عمليات نشر / أسبوع",en:"Deployments / week",v:10},
+  {id:"leadTimeH",ar:"زمن التنفيذ (ساعة)",en:"Lead time (hours)",v:20},
+  {id:"cfrPct",ar:"نسبة فشل التغيير %",en:"Change failure rate %",v:12},
+  {id:"mttrH",ar:"زمن الاستعادة MTTR (ساعة)",en:"Time to restore / MTTR (h)",v:6}],
+ compute:function(v){var r=LAB84.calcDORA(v);return{out:r,rows:[
+   ["تكرار النشر","Deployment frequency",className(r.classes.deploy)+" ("+r.scores.deploy+"/4)"],
+   ["زمن التنفيذ","Lead time",className(r.classes.lead)+" ("+r.scores.lead+"/4)"],
+   ["فشل التغيير","Change failure",className(r.classes.cfr)+" ("+r.scores.cfr+"/4)"],
+   ["الاستعادة","Restore",className(r.classes.mttr)+" ("+r.scores.mttr+"/4)"],
+   ["المتوسط","Average score",fmt(r.averageScore)],
+   ["التصنيف العام (تعليمي)","Overall (educational)",className(r.overall)]],
+  chart:{labels:[L("نشر","Deploy"),L("تنفيذ","Lead"),L("فشل","CFR"),L("استعادة","Restore")],
+   values:[r.scores.deploy*25,r.scores.lead*25,r.scores.cfr*25,r.scores.mttr*25]}};}},
+
+{id:"m3",icon:"🔧",ar:"خط CI/CD والطوابير (M/M/1 وقانون ليتل)",en:"CI/CD pipeline & queueing (M/M/1, Little's law)",
+ subAr:"مراحل بصيغة الاسم,الدقائق,المنفذات المتوازية — سطر لكل مرحلة. زمن المرحلة الفعّال = الدقائق ÷ المنفذات. M/M/1 تقريب تعليمي (وصول بواسوني/خدمة أسّية).",
+ subEn:"Stages as name,minutes,parallel-runners — one per line. Effective stage time = minutes ÷ runners. M/M/1 is an educational approximation (Poisson arrivals / exponential service).",
+ formula:"throughput = 1440 / bottleneckEffective;  L = λW (Little);  M/M/1: ρ=λ/μ, W=1/(μ−λ)",
+ fields:[
+  {id:"stages",ar:"المراحل (اسم,دقائق,منفذات)",en:"Stages (name,minutes,runners)",type:"textarea",
+   v:"build,8,2\nunit-tests,12,4\nsecurity-scan,6,1\ndeploy,5,1"},
+  {id:"demandPerDay",ar:"طلبات خط / يوم",en:"Pipeline demand / day",v:120},
+  {id:"lambda",ar:"λ وصول M/M/1 (طلب/ساعة)",en:"M/M/1 λ arrivals (/h)",v:8},
+  {id:"mu",ar:"μ خدمة M/M/1 (طلب/ساعة)",en:"M/M/1 μ service (/h)",v:10}],
+ compute:function(v){var st=LAB84.parseStages(v.stages);
+  var p=LAB84.calcPipeline(st,v.demandPerDay);
+  var q=null,qErr=null;
+  try{q=LAB84.calcMM1(v.lambda,v.mu);}catch(e){qErr=e.message;}
+  var out={pipeline:p,mm1:q,mm1Error:qErr,stages:st};
+  return{out:out,rows:[
+   ["زمن قيادة الخط (دقيقة)","Pipeline lead time (min)",fmt(p.leadTimeMin)],
+   ["عنق الزجاجة","Bottleneck",p.bottleneck+" ("+fmt(p.bottleneckEffectiveMin)+" "+L("دقيقة","min")+")"],
+   ["الإنتاجية القصوى / يوم","Max throughput / day",fmt(p.throughputPerDay,1)],
+   ["استغلال عنق الزجاجة عند الطلب %","Bottleneck utilization at demand %",fmt(p.utilizationPct,2)],
+   ["حالة الطلب","Demand state",p.utilizationPct>=100?L("🔴 غير مستقر: الطلب ≥ السعة، الطابور ينمو بلا حد وزمن القيادة أعلاه زمن معالجة فقط بلا انتظار","🔴 Unstable: demand ≥ capacity, queue grows unbounded; lead time above is processing only, excl. queue wait"):L("🟢 مستقر: الطلب دون السعة","🟢 Stable: demand below capacity")],
+   ["عمل قيد التنفيذ WIP (ليتل)","WIP at max throughput (Little)",fmt(p.wipAtMaxThroughput)],
+   ["M/M/1 ρ","M/M/1 ρ",q?fmt(q.rho,4):"—"],
+   ["M/M/1 انتظار Wq (ساعة)","M/M/1 queue wait Wq (h)",q?fmt(q.Wq,3):L("غير مستقر ρ≥1","Unstable ρ≥1")],
+   ["M/M/1 زمن كلي W (ساعة)","M/M/1 total time W (h)",q?fmt(q.W,3):"—"],
+   ["M/M/1 في النظام L","M/M/1 in system L",q?fmt(q.L):"—"]],
+  chart:{labels:st.map(function(s){return s.name;}),values:st.map(function(s){return s.effective;})}};}},
+
+{id:"m4",icon:"🛡",ar:"الموثوقية والتوفر: سلسلة/توازي/k-of-n",en:"Reliability & availability: series / parallel / k-of-n",
+ subAr:"توفر من MTBF/MTTR، وأنظمة متسلسلة ومتوازية (قوائم نسب % مفصولة بفواصل)، وk-of-n بتوزيع ذي حدين دقيق لمكونات متماثلة مستقلة.",
+ subEn:"Availability from MTBF/MTTR, series and parallel systems (comma-separated % lists), and exact-binomial k-of-n for identical independent components.",
+ formula:"A = MTBF/(MTBF+MTTR);  series Πaᵢ;  parallel 1−Π(1−aᵢ);  k-of-n Σ C(n,i)pⁱ(1−p)ⁿ⁻ⁱ",
+ fields:[
+  {id:"mtbfH",ar:"MTBF (ساعة)",en:"MTBF (hours)",v:720},
+  {id:"mttrH",ar:"MTTR (ساعة)",en:"MTTR (hours)",v:2},
+  {id:"series",ar:"مكونات متسلسلة %",en:"Series components %",type:"text",v:"99.9,99.95,99.9"},
+  {id:"parallel",ar:"مكونات متوازية %",en:"Parallel components %",type:"text",v:"99,99"},
+  {id:"k",ar:"k (يلزم عملها)",en:"k (must work)",v:2},
+  {id:"n",ar:"n (الكل)",en:"n (total)",v:3},
+  {id:"pPct",ar:"توفر المكون %",en:"Component availability %",v:99}],
+ compute:function(v){var a=LAB84.calcAvailability(v);
+  var s=LAB84.seriesAvail(LAB84.parsePctList(v.series));
+  var pa=LAB84.parallelAvail(LAB84.parsePctList(v.parallel));
+  if(!isFinite(v.pPct)||v.pPct<0||v.pPct>100)throw new Error("pPct");
+  var kn=LAB84.kOfN(v.k,v.n,v.pPct/100);
+  var out={availability:a,series:s,parallel:pa,kOfN:kn};
+  return{out:out,rows:[
+   ["التوفر %","Availability %",fmt(a.availabilityPct,4)],
+   ["توقف / سنة (ساعة)","Downtime / year (h)",fmt(a.downtimePerYearH)],
+   ["توقف / 30 يوم (دقيقة)","Downtime / 30 days (min)",fmt(a.downtimePerMonthMin)],
+   ["نظام متسلسل %","Series system %",fmt(s*100,4)],
+   ["نظام متوازٍ %","Parallel system %",fmt(pa*100,5)],
+   ["k-of-n %","k-of-n %",fmt(kn*100,5)]],
+  chart:{labels:[L("متسلسل","Series"),L("متوازٍ","Parallel"),"k-of-n"],
+   values:[s*100,pa*100,kn*100]}};}},
+
+{id:"m5",icon:"📐",ar:"التقدير: COCOMO الأساسي ونقاط الوظيفة",en:"Estimation: basic COCOMO & function points",
+ subAr:"COCOMO الأساسي (Boehm 1981) نموذج مبسط تاريخي موسوم. نقاط الوظيفة بأوزان متوسطة مبسطة وVAF من مجموع 14 عاملاً (0–70).",
+ subEn:"Basic COCOMO (Boehm 1981) is a labelled simplified historical model. Function points use simplified average weights and VAF from the 14-factor sum (0–70).",
+ formula:"Effort = a·KLOCᵇ (person-months);  Duration = c·Effortᵈ;  AFP = UFP × (0.65 + 0.01·ΣGSC)",
+ noteAr:"⚠ نموذج مبسط/تعليمي — لا تستخدمه لتقدير تعاقدي دقيق.",
+ noteEn:"⚠ Simplified/educational model — do not use for precise contractual estimation.",
+ fields:[
+  {id:"mode",ar:"نمط COCOMO",en:"COCOMO mode",type:"select",v:"organic",
+   options:[["organic","Organic","عضوي (Organic)"],["semidetached","Semi-detached","شبه منفصل (Semi-detached)"],["embedded","Embedded","مدمج (Embedded)"]]},
+  {id:"kloc",ar:"الحجم KLOC",en:"Size KLOC",v:32},
+  {id:"ei",ar:"مدخلات خارجية EI",en:"External inputs EI",v:12},
+  {id:"eo",ar:"مخرجات خارجية EO",en:"External outputs EO",v:8},
+  {id:"eq",ar:"استعلامات EQ",en:"External inquiries EQ",v:6},
+  {id:"ilf",ar:"ملفات داخلية ILF",en:"Internal files ILF",v:4},
+  {id:"eif",ar:"ملفات واجهة EIF",en:"Interface files EIF",v:2},
+  {id:"gsc",ar:"مجموع 14 عامل GSC (0–70)",en:"14 GSC sum (0–70)",v:35}],
+ compute:function(v){var c=LAB84.calcCOCOMO(v.mode,v.kloc);
+  var f=LAB84.calcFunctionPoints(v);
+  return{out:{cocomo:c,functionPoints:f},rows:[
+   ["الجهد (شخص-شهر)","Effort (person-months)",fmt(c.effortPM,1)],
+   ["المدة (شهر)","Duration (months)",fmt(c.durationMonths,1)],
+   ["متوسط الفريق","Average staff",fmt(c.avgStaff,1)],
+   ["UFP (أوزان متوسطة مبسطة)","UFP (simplified avg weights)",fmt(f.ufp,0)],
+   ["VAF","VAF",fmt(f.vaf,3)],
+   ["نقاط وظيفة معدّلة AFP","Adjusted FP",fmt(f.adjustedFP,1)]],
+  chart:{labels:[L("جهد","Effort"),L("مدة","Duration"),"AFP"],values:[c.effortPM,c.durationMonths,f.adjustedFP]}};}},
+
+{id:"m6",icon:"🧬",ar:"جودة الكود: تعقيد وHalstead وعيوب وصيانة",en:"Code quality: complexity, Halstead, defects & maintainability",
+ subAr:"تعقيد حلقي (McCabe) من نقاط القرار أو الرسم E−N+2P، مقاييس Halstead، كثافة العيوب، ومؤشر قابلية صيانة مبسط موسوم (يستخدم حجم Halstead والتعقيد المحسوبين هنا).",
+ subEn:"Cyclomatic complexity (McCabe) from decision points or graph E−N+2P, Halstead metrics, defect density, and a labelled simplified maintainability index (using the Halstead volume and complexity computed here).",
+ formula:"CC = decisions + 1 = E − N + 2P;  V = (N1+N2)·log₂(n1+n2);  MI ≈ 171 − 5.2·lnV − 0.23·CC − 16.2·lnLOC + 50·sin(√(2.4·comment%·π/180))",
+ noteAr:"⚠ مؤشر الصيانة صيغة مبسطة شائعة وتختلف بين الأدوات؛ زمن/أخطاء Halstead تقريبات موسومة.",
+ noteEn:"⚠ Maintainability index is a common simplified formula and varies by tool; Halstead time/bugs are labelled approximations.",
+ fields:[
+  {id:"decisions",ar:"نقاط قرار",en:"Decision points",v:14},
+  {id:"edges",ar:"حواف E (رسم)",en:"Edges E (graph)",v:22},
+  {id:"nodes",ar:"عقد N (رسم)",en:"Nodes N (graph)",v:18},
+  {id:"components",ar:"مكونات P",en:"Components P",v:1},
+  {id:"n1",ar:"n1 عوامل مميزة",en:"n1 distinct operators",v:18},
+  {id:"n2",ar:"n2 معاملات مميزة",en:"n2 distinct operands",v:24},
+  {id:"N1",ar:"N1 كل العوامل",en:"N1 total operators",v:180},
+  {id:"N2",ar:"N2 كل المعاملات",en:"N2 total operands",v:210},
+  {id:"defects",ar:"عيوب معروفة",en:"Known defects",v:26},
+  {id:"kloc",ar:"الحجم KLOC",en:"Size KLOC",v:8},
+  {id:"loc",ar:"أسطر LOC للمؤشر",en:"LOC for index",v:500},
+  {id:"commentPct",ar:"نسبة تعليقات %",en:"Comment %",v:20}],
+ compute:function(v){var ccD=LAB84.calcCyclomatic({mode:"decisions",decisions:v.decisions});
+  var ccG=LAB84.calcCyclomatic({mode:"graph",edges:v.edges,nodes:v.nodes,components:v.components});
+  var h=LAB84.calcHalstead(v);
+  var q=LAB84.calcQuality({defects:v.defects,kloc:v.kloc,loc:v.loc,commentPct:v.commentPct,volume:h.volume,cc:ccD.complexity});
+  return{out:{cyclomaticDecisions:ccD,cyclomaticGraph:ccG,halstead:h,quality:q},rows:[
+   ["تعقيد حلقي (قرارات+1)","Cyclomatic (decisions+1)",fmt(ccD.complexity,0)],
+   ["تعقيد حلقي (E−N+2P)","Cyclomatic (E−N+2P)",fmt(ccG.complexity,0)],
+   ["مفردات Halstead","Halstead vocabulary",fmt(h.vocabulary,0)],
+   ["حجم Halstead V","Halstead volume V",fmt(h.volume,1)],
+   ["صعوبة Halstead","Halstead difficulty",fmt(h.difficulty)],
+   ["جهد Halstead","Halstead effort",fmt(h.effort,0)],
+   ["زمن تقريبي (ثانية، موسوم)","Time approx (s, labelled)",fmt(h.timeSecApprox,0)],
+   ["أخطاء مسلّمة تقريبية V/3000 (موسومة)","Delivered bugs approx V/3000 (labelled)",fmt(h.bugsApprox,3)],
+   ["طول Halstead","Halstead length",fmt(h.length,0)],
+   ["كثافة عيوب / KLOC","Defect density / KLOC",fmt(q.defectDensityPerKLOC)],
+   ["مؤشر صيانة مبسط (موسوم)","Maintainability index, simplified (labelled)",fmt(q.maintainabilityIndex,1)+" ("+className(q.miBand)+")"]],
+  chart:{labels:["CC",L("صعوبة","Difficulty"),L("عيوب/KLOC","Def/KLOC")],
+   values:[ccD.complexity,h.difficulty,q.defectDensityPerKLOC]}};}},
+
+{id:"m7",icon:"🧪",ar:"الاختبار والكاناري A/B",en:"Testing & canary A/B",
+ subAr:"تغطية عبارات/فروع، درجة طفرات، كفاءة إزالة العيوب، اختبار نسبتين للكاناري (تقريب طبيعي موسوم) وحجم عينة تقريبي موسوم.",
+ subEn:"Statement/branch coverage, mutation score, defect removal efficiency, a two-proportion canary test (labelled normal approximation) and labelled approximate sample size.",
+ formula:"z = (p₂−p₁)/√[p̂(1−p̂)(1/n₁+1/n₂)];  n/group ≈ (zα+zβ)²[p₁q₁+p₂q₂]/(p₂−p₁)²",
+ noteAr:"⚠ تقريب طبيعي (اختبار z بالمجمّع): عند معدلات صغيرة جداً أو عينات صغيرة يلزم اختبار دقيق.",
+ noteEn:"⚠ Normal approximation (pooled score z-test): very small rates or samples need an exact test.",
+ fields:[
+  {id:"stmtCovered",ar:"عبارات مغطاة",en:"Statements covered",v:840},
+  {id:"stmtTotal",ar:"كل العبارات",en:"Statements total",v:1000},
+  {id:"branchCovered",ar:"فروع مغطاة",en:"Branches covered",v:310},
+  {id:"branchTotal",ar:"كل الفروع",en:"Branches total",v:400},
+  {id:"mutantsKilled",ar:"طفرات مقتولة",en:"Mutants killed",v:156},
+  {id:"mutantsTotal",ar:"كل الطفرات",en:"Mutants total",v:200},
+  {id:"foundBefore",ar:"عيوب قبل الإصدار",en:"Defects found before release",v:90},
+  {id:"foundAfter",ar:"عيوب بعد الإصدار",en:"Defects found after release",v:10},
+  {id:"x1",ar:"أخطاء تحكم x1",en:"Control errors x1",v:120},
+  {id:"n1",ar:"حجم تحكم n1",en:"Control size n1",v:10000},
+  {id:"x2",ar:"أخطاء كاناري x2",en:"Canary errors x2",v:95},
+  {id:"n2",ar:"حجم كاناري n2",en:"Canary size n2",v:10000},
+  {id:"baselinePct",ar:"معدل أساس % (عينة)",en:"Baseline rate % (sample size)",v:1.2},
+  {id:"mdePp",ar:"أثر قابل للكشف (نقطة %)",en:"MDE (percentage points)",v:0.4},
+  {id:"power",ar:"قوة % (80/90)",en:"Power % (80/90)",type:"select",v:"80",
+   options:[["80","80%"],["90","90%"]]}],
+ compute:function(v){var t=LAB84.calcTesting(v);
+  var z=LAB84.calcTwoProportion(v);
+  var s=LAB84.calcSampleSize({baselinePct:v.baselinePct,mdePp:v.mdePp,power:Number(v.power)});
+  return{out:{testing:t,canary:z,sampleSize:s},rows:[
+   ["تغطية عبارات %","Statement coverage %",fmt(t.statementCoveragePct,1)],
+   ["تغطية فروع %","Branch coverage %",fmt(t.branchCoveragePct,1)],
+   ["درجة طفرات %","Mutation score %",fmt(t.mutationScorePct,1)],
+   ["كفاءة إزالة عيوب %","Defect removal efficiency %",fmt(t.defectRemovalEfficiencyPct,1)],
+   ["معدل خطأ تحكم %","Control error rate %",fmt(z.controlRatePct,3)],
+   ["معدل خطأ كاناري %","Canary error rate %",fmt(z.canaryRatePct,3)],
+   ["فرق (نقطة %)","Difference (pp)",fmt(z.diffPp,3)],
+   ["z (تقريب طبيعي موسوم)","z (labelled normal approx)",fmt(z.z,3)],
+   ["قيمة p ثنائية الجانب","Two-sided p-value",fmt(z.pValue,4)],
+   ["دال عند 5%؟","Significant at 5%?",z.significant05?L("نعم","Yes"):L("لا","No")],
+   ["عينة/مجموعة تقريبية (موسومة)","Sample/group approx (labelled)",fmt(s.perGroup,0)]],
+  chart:{labels:[L("عبارات","Stmt"),L("فروع","Branch"),L("طفرات","Mutation"),"DRE"],
+   values:[t.statementCoveragePct,t.branchCoveragePct,t.mutationScorePct,t.defectRemovalEfficiencyPct]}};}},
+
+{id:"m8",icon:"📈",ar:"السعة والتوسع التلقائي (Erlang-C)",en:"Capacity & autoscaling (Erlang-C)",
+ subAr:"تزامن بقانون ليتل، نسخ مطلوبة عند استغلال مستهدف، هامش أمان، كلفة شهرية، وانتظار طابور M/M/c عبر Erlang-C الدقيق ضمن افتراضاته.",
+ subEn:"Concurrency via Little's law, replicas needed at target utilization, headroom, monthly cost, and M/M/c queue wait via Erlang-C (exact within its assumptions).",
+ formula:"concurrency = RPS × latency;  replicas = ceil(RPS / (perReplica × targetUtil));  Erlang-C Pw",
+ noteAr:"⚠ زمن الاستجابة يدخل التزامن فقط؛ انتظار Erlang-C يستخدم زمن خدمة ضمنياً = 1000÷سعة النسخة (ms)، فاجعلهما متسقين عند المقارنة.",
+ noteEn:"⚠ Latency feeds concurrency only; Erlang-C wait uses an implied service time of 1000/per-replica-RPS ms — keep them consistent when comparing.",
+ fields:[
+  {id:"rps",ar:"طلبات / ثانية RPS",en:"Requests / second",v:850},
+  {id:"latencyMs",ar:"زمن استجابة (ms)",en:"Latency (ms)",v:120},
+  {id:"perReplicaRps",ar:"سعة النسخة RPS",en:"Per-replica RPS",v:200},
+  {id:"targetUtilPct",ar:"استغلال مستهدف %",en:"Target utilization %",v:70},
+  {id:"costPerReplica",ar:"كلفة نسخة / شهر ($)",en:"Cost per replica / month ($)",v:45}],
+ compute:function(v){var r=LAB84.calcCapacity(v);return{out:r,rows:[
+   ["تزامن (ليتل)","Concurrency (Little)",fmt(r.concurrency,1)],
+   ["سعة فعّالة/نسخة RPS","Effective per-replica RPS",fmt(r.effectivePerReplica,1)],
+   ["نسخ مطلوبة","Replicas needed",fmt(r.replicas,0)],
+   ["هامش مقابل سقف الاستغلال المستهدف %","Headroom vs target-utilization ceiling %",fmt(r.headroomPct,1)],
+   ["استغلال فعلي %","Actual utilization %",fmt(r.utilizationPct,1)],
+   ["احتمال انتظار Erlang-C","Erlang-C wait probability",r.erlangCWaitProb===null?"—":fmt(r.erlangCWaitProb,3)],
+   ["انتظار طابور متوقع (ms)","Expected queue wait (ms)",r.queueWaitMs===null?L("غير مستقر/لا حركة","Unstable/no traffic"):fmt(r.queueWaitMs,2)],
+   ["كلفة شهرية ($)","Monthly cost ($)",fmt(r.monthlyCost,0)]],
+  chart:{labels:[L("تزامن","Concurrency"),L("نسخ×10","Replicas×10"),L("هامش %","Headroom %")],
+   values:[r.concurrency,r.replicas*10,r.headroomPct]}};}},
+
+{id:"m9",icon:"🚨",ar:"تحليل حوادث CSV صارم",en:"Strict incident CSV analysis",
+ subAr:"ترويسة دقيقة duration_min,severity,resolved فقط، بلا تطبيع صامت، أخطاء بأرقام أسطر، حد 500 صف. العيّنة اصطناعية موسومة.",
+ subEn:"Exact header duration_min,severity,resolved only, no silent normalization, row errors with line numbers, 500-row cap. The sample is labelled synthetic.",
+ formula:"MTTR mean/median/p95 (nearest-rank);  availability = 1 − totalDowntime/window",
+ fields:[
+  {id:"windowDays",ar:"نافذة التوفر (أيام)",en:"Availability window (days)",v:30},
+  {id:"csv",ar:"CSV الحوادث",en:"Incident CSV",type:"textarea",v:SAMPLE_CSV}],
+ compute:function(v){var rows=LAB84.parseIncidentCSV(v.csv);
+  var s=LAB84.incidentStats(rows,v.windowDays);
+  return{out:{stats:s,rows:rows},rows:[
+   ["عدد الحوادث","Incident count",fmt(s.count,0)],
+   ["MTTR متوسط (دقيقة)","MTTR mean (min)",fmt(s.mttrMeanMin,1)],
+   ["MTTR وسيط (دقيقة)","MTTR median (min)",fmt(s.mttrMedianMin,1)],
+   ["p95 (دقيقة)","p95 (min)",fmt(s.p95Min,1)],
+   ["SEV1/SEV2/SEV3/SEV4","SEV1/SEV2/SEV3/SEV4",s.bySeverity.SEV1+"/"+s.bySeverity.SEV2+"/"+s.bySeverity.SEV3+"/"+s.bySeverity.SEV4],
+   ["غير محلولة","Unresolved",fmt(s.unresolved,0)],
+   ["توقف كلي (دقيقة)","Total downtime (min)",fmt(s.totalDowntimeMin,0)],
+   ["توفر على النافذة %","Availability over window %",fmt(s.availabilityPct,4)]],
+  chart:{labels:["SEV1","SEV2","SEV3","SEV4"],
+   values:[s.bySeverity.SEV1,s.bySeverity.SEV2,s.bySeverity.SEV3,s.bySeverity.SEV4]}};}},
+
+{id:"m10",icon:"⚖",ar:"مخاطر الإصدار وسياسة ميزانية الخطأ",en:"Release risk & error-budget policy",
+ subAr:"درجة معرّفة داخل هذا المختبر فقط (ليست معياراً صناعياً): حجم تغيير + تغطية + فشل تغيير + ميزانية متبقية، مع إجراء موصى به.",
+ subEn:"A score defined inside this lab only (not an industry standard): change size + coverage + change failure + remaining budget, with a recommended action.",
+ formula:"score = min(30, lines/50) + (100−coverage)·0.30 + min(20, CFR·0.8) + budgetPenalty;  budgetPenalty = 0 if remaining≥50 else min(20,(50−remaining)·0.4)",
+ noteAr:"⚠ درجة مختبرية معرّفة هنا فقط — ليست معياراً صناعياً.",
+ noteEn:"⚠ Lab-defined score only — not an industry standard.",
+ fields:[
+  {id:"changeLines",ar:"حجم التغيير (سطر)",en:"Change size (lines)",v:450},
+  {id:"coveragePct",ar:"تغطية اختبار %",en:"Test coverage %",v:82},
+  {id:"cfrPct",ar:"فشل تغيير %",en:"Change failure %",v:12},
+  {id:"budgetRemainingPct",ar:"ميزانية خطأ متبقية %",en:"Error budget remaining %",v:35}],
+ compute:function(v){var r=LAB84.calcReleaseRisk(v);
+  var action={low:L("🟢 امضِ بالإصدار مع مراقبة عادية","🟢 Proceed with normal monitoring"),
+   moderate:L("🟡 كاناري تدريجي ومراقبة مشددة","🟡 Gradual canary with heightened monitoring"),
+   high:L("🟠 إصدار مرحلي + موافقة صريحة وخطة تراجع","🟠 Staged rollout + explicit approval and rollback plan"),
+   freeze:L("🔴 تجميد إصدارات الميزات حتى تنخفض المخاطر (حجم/تغطية/فشل تغيير/ميزانية)","🔴 Freeze feature releases until risk drivers (size/coverage/CFR/budget) improve")}[r.band];
+  return{out:Object.assign({},r,{action:action}),rows:[
+   ["مكون الحجم /30","Size component /30",fmt(r.components.size,1)],
+   ["مكون التغطية /30","Coverage component /30",fmt(r.components.coverage,1)],
+   ["مكون فشل التغيير /20","CFR component /20",fmt(r.components.cfr,1)],
+   ["مكون الميزانية /20","Budget component /20",fmt(r.components.budget,1)],
+   ["درجة المخاطر /100 (مختبرية)","Risk score /100 (lab-defined)",fmt(r.score,1)],
+   ["النطاق","Band",className(r.band)],
+   ["الإجراء الموصى به","Recommended action",action]],
+  chart:{labels:[L("حجم","Size"),L("تغطية","Coverage"),"CFR",L("ميزانية","Budget")],
+   values:[r.components.size,r.components.coverage,r.components.cfr,r.components.budget]}};}}
+];
+</script>
+<script>
+"use strict";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function drawBars(canvas,labels,values){
+  if(!canvas)return;
+  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  var w=canvas.clientWidth||600,h=canvas.clientHeight||210;
+  canvas.width=w*dpr;canvas.height=h*dpr;
+  var ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+  values=values.map(function(v){return isFinite(v)?v:0;});
+  var max=Math.max.apply(null,values.concat([1]));
+  var n=values.length,bw=Math.min(90,(w-40)/Math.max(n,1)*0.62);
+  var step=(w-40)/Math.max(n,1);
+  var cols=["#34d399","#38bdf8","#a78bfa","#fbbf24","#f472b6","#34d399","#38bdf8","#a78bfa"];
+  ctx.font="12px system-ui";ctx.textAlign="center";
+  values.forEach(function(v,i){
+    var bh=Math.max(2,(h-64)*Math.max(0,v)/max);
+    var x=20+step*i+(step-bw)/2,y=h-38-bh;
+    var g=ctx.createLinearGradient(0,y,0,h-38);
+    g.addColorStop(0,cols[i%cols.length]);g.addColorStop(1,"rgba(56,189,248,.25)");
+    ctx.fillStyle=g;ctx.shadowColor=cols[i%cols.length];ctx.shadowBlur=12;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,bw,bh,7);else ctx.rect(x,y,bw,bh);
+    ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle="#e8f4ff";ctx.fillText(fmt(v,1),x+bw/2,y-6);
+    ctx.fillStyle="#9db8d2";
+    var lab=String(labels[i]||"");
+    var maxChars=Math.max(3,Math.floor(step/7));
+    if(lab.length>maxChars)lab=lab.slice(0,Math.max(1,maxChars-1))+"…";
+    if(step>=26||i%Math.ceil(26/Math.max(step,1))===0)ctx.fillText(lab,x+bw/2,h-16);
+  });
+}
+function fieldHTML(m,f){
+  var id=m.id+"_"+f.id,lab=L(f.ar,f.en);
+  if(f.type==="textarea")
+    return '<label>'+esc(lab)+'<textarea id="'+id+'" data-mid="'+m.id+'" data-fid="'+f.id+'">'+esc(f.v)+"</textarea></label>";
+  if(f.type==="select"){
+    var opts=f.options.map(function(o){
+      return '<option value="'+esc(o[0])+'"'+(String(f.v)===o[0]?" selected":"")+">"+esc(lang==="ar"&&o[2]?o[2]:o[1])+"</option>";}).join("");
+    return '<label>'+esc(lab)+'<select id="'+id+'" data-mid="'+m.id+'" data-fid="'+f.id+'">'+opts+"</select></label>";
+  }
+  var type=f.type==="text"?"text":"number";
+  return '<label>'+esc(lab)+'<input id="'+id+'" data-mid="'+m.id+'" data-fid="'+f.id+'" type="'+type+'" step="any" value="'+esc(f.v)+'"></label>';
+}
+function renderModules(){
+  var host=$("modules");host.innerHTML="";
+  MODULES.forEach(function(m,idx){
+    var sec=document.createElement("section");sec.className="card";sec.id=m.id;sec.setAttribute("aria-labelledby",m.id+"_title");
+    var extra="";
+    if(m.id==="m9"){
+      extra='<div class="row"><button type="button" id="sampleBtn">'+
+        L("↺ تحميل عيّنة اصطناعية (موسومة)","↺ Load synthetic sample (labelled)")+
+        '</button><label style="flex:1 1 220px">'+L("استيراد ملف CSV","Import CSV file")+
+        '<input type="file" id="csvFile" accept=".csv,text/csv"></label></div>';
+    }
+    sec.innerHTML="<h2 id=\""+m.id+"_title\"><span class=\"num\">"+(idx+1)+"</span>"+m.icon+" "+esc(L(m.ar,m.en))+"</h2>"+
+      '<p class="sub">'+esc(L(m.subAr,m.subEn))+"</p>"+
+      '<div class="formula" dir="ltr" tabindex="0" aria-label="'+esc(L("معادلة","Formula"))+'">'+esc(m.formula)+"</div>"+
+      '<div class="grid">'+m.fields.map(function(f){return fieldHTML(m,f);}).join("")+"</div>"+
+      extra+
+      '<div class="err" id="'+m.id+'_err" role="alert"></div>'+
+      '<div id="'+m.id+'_out"></div>'+
+      '<canvas class="chart" id="'+m.id+'_chart" role="img" tabindex="0" aria-label="'+esc(L("رسم ","Chart ")+L(m.ar,m.en))+'"></canvas>'+
+      (m.noteAr?'<div class="note">'+esc(L(m.noteAr,m.noteEn))+"</div>":"");
+    host.appendChild(sec);
+  });
+  var nav=$("navLinks");
+  nav.innerHTML='<a href="#dashboard">'+L("اللوحة","Dashboard")+"</a>"+
+    MODULES.map(function(m,i){return '<a href="#'+m.id+'">'+(i+1)+". "+esc(L(m.ar,m.en).split(":")[0].split("—")[0])+"</a>";}).join("")+
+    '<a href="#refs">'+L("المراجع","References")+"</a>";
+  document.querySelectorAll("[data-mid]").forEach(function(el){
+    el.addEventListener("input",function(){computeModule(el.getAttribute("data-mid"));});
+    el.addEventListener("change",function(){
+      computeModule(el.getAttribute("data-mid"));
+      logEvent("عدّلت مدخلاً في وحدة "+el.getAttribute("data-mid").slice(1),
+               "Edited an input in module "+el.getAttribute("data-mid").slice(1));
+    });
+  });
+  var sb=$("sampleBtn");
+  if(sb)sb.addEventListener("click",function(){
+    $("m9_csv").value=SAMPLE_CSV;computeModule("m9");
+    logEvent("حمّلت العيّنة الاصطناعية الموسومة","Loaded the labelled synthetic sample");});
+  var cf=$("csvFile");
+  if(cf)cf.addEventListener("change",function(){
+    var file=cf.files&&cf.files[0];if(!file)return;
+    if(file.size>262144){logEvent("رفضت ملف CSV كبيراً (>256KB): "+file.name,
+      "Rejected oversized CSV file (>256KB): "+file.name);return;}
+    var reader=new FileReader();
+    reader.onload=function(){$("m9_csv").value=String(reader.result||"");
+      if(computeModule("m9"))logEvent("استوردت ملف CSV: "+file.name,"Imported CSV file: "+file.name);
+      else logEvent("فشل استيراد CSV (بيانات غير صالحة): "+file.name,
+                    "CSV import failed (invalid data): "+file.name);};
+    reader.onerror=function(){
+      var e=$("m9_err");if(e){e.textContent=L("⚠ تعذر قراءة الملف — النتائج السابقة باقية","⚠ Could not read the file — previous results kept");e.classList.add("show");}
+      logEvent("تعذر قراءة ملف CSV: "+file.name,"Could not read CSV file: "+file.name);};
+    reader.readAsText(file);
+  });
+}
+function readValues(m){
+  var v={};
+  m.fields.forEach(function(f){
+    var el=$(m.id+"_"+f.id),raw=el?el.value:"";
+    if(f.type==="textarea"||f.type==="text"||f.type==="select")v[f.id]=raw;
+    else v[f.id]=raw===""?NaN:Number(raw);
+  });
+  return v;
+}
+function errText(msg){
+  var map={
+   target:["هدف SLO يجب أن يكون بين 0 و100 (حصرياً)","SLO target must be between 0 and 100 (exclusive)"],
+   window:["النافذة يجب أن تكون موجبة","Window must be positive"],
+   events:["الأحداث أعداد صحيحة وجيّدها لا يتجاوز الكل","Events are whole counts and good must not exceed total"],
+   rates:["معدلات الخطأ بين 0 و100%","Error rates must be 0–100%"],
+   unstable:["غير مستقر: ρ≥1","Unstable: ρ≥1"],
+   counts:["العدّات أعداد صحيحة ضمن الحدود","Counts must be whole numbers within bounds"],
+   pooled:["لا تباين: كل النتائج متطرفة (0 أو كلها أخطاء)","No variance: pooled rate is 0 or 1"],
+   budget:["ميزانية متبقية ≤100%","Budget remaining must be ≤100%"],
+   graph:["رسم غير ممكن: عقد ≥1 ومكونات ≤ العقد","Impossible graph: nodes ≥1 and components ≤ nodes"],
+   "halstead-total<distinct":["المجموع لا يقل عن المميز في Halstead","Halstead totals cannot be below distinct counts"],
+   "replicas-cap (max 1000000)":["عدد النسخ يتجاوز حد المختبر 1,000,000","Replica count exceeds the lab cap of 1,000,000"],
+   "too-large (max 256KB)":["الملف/النص أكبر من 256KB","Input larger than 256KB"]};
+  var m=map[msg];
+  if(m)return L("⚠ خطأ في الإدخال: "+m[0],"⚠ Input error: "+m[1])+" ("+msg+")";
+  if(/^line \d+:/.test(msg)||msg.indexOf(" | ")>=0)
+    return L("⚠ أخطاء CSV بأرقام الأسطر: ","⚠ CSV row errors: ")+msg;
+  return L("⚠ خطأ في الإدخال: قيمة خارج النطاق المسموح","⚠ Input error: value out of allowed range")+" ("+msg+")";
+}
+function assertFinite(obj){
+  if(typeof obj==="number"&&!isFinite(obj))throw new Error("range");
+  if(obj&&typeof obj==="object")Object.keys(obj).forEach(function(k){assertFinite(obj[k]);});
+}
+function showErr(mid,msg){
+  var e=$(mid+"_err");if(e){e.textContent=msg;e.classList.add("show");}
+  var o=$(mid+"_out");if(o)o.innerHTML="";
+  var c=$(mid+"_chart");if(c)drawBars(c,[],[]);
+  document.querySelectorAll('[data-mid="'+mid+'"]').forEach(function(el){
+    el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",mid+"_err");});
+  delete results[mid];moduleErrors[mid]=msg;updateDashboard();
+}
+function computeModule(mid){
+  var m=MODULES.filter(function(x){return x.id===mid;})[0];if(!m)return false;
+  try{
+    var r=m.compute(readValues(m));
+    assertFinite(r.out);
+    results[mid]=r.out;delete moduleErrors[mid];
+    document.querySelectorAll('[data-mid="'+mid+'"]').forEach(function(el){
+      el.removeAttribute("aria-invalid");el.removeAttribute("aria-describedby");});
+    var e=$(mid+"_err");if(e){e.textContent="";e.classList.remove("show");}
+    $(mid+"_out").innerHTML="<table><thead><tr><th scope=\"col\">"+L("المؤشر","Metric")+"</th><th scope=\"col\">"+L("القيمة","Value")+"</th></tr></thead><tbody>"+
+      r.rows.map(function(row){
+        return "<tr><th scope=\"row\">"+esc(L(row[0],row[1]))+'</th><td class="v">'+esc(row[2])+"</td></tr>";}).join("")+
+      "</tbody></table>";
+    if(r.chart)drawBars($(mid+"_chart"),r.chart.labels,r.chart.values);
+  }catch(err){
+    showErr(mid,errText(err&&err.message?err.message:String(err)));
+    return false;
+  }
+  updateDashboard();
+  return true;
+}
+function computeAll(){MODULES.forEach(function(m){computeModule(m.id);});}
+function kpi(val,ar,en){return '<div class="kpi"><div class="val">'+esc(val)+
+  '</div><div class="lab">'+esc(L(ar,en))+"</div></div>";}
+function updateDashboard(){
+  var host=$("kpis");if(!host)return;
+  var r1=results.m1,r2=results.m2,r3=results.m3,r4=results.m4,r5=results.m5,r6=results.m6,r7=results.m7,r8=results.m8,r9=results.m9;
+  host.innerHTML=
+    kpi(r1?fmt(r1.observedAvailabilityPct,4)+"%":"—","توفر مرصود","Observed availability")+
+    kpi(r1?fmt(r1.budgetRemainingPct,1)+"%":"—","ميزانية خطأ متبقية","Error budget remaining")+
+    kpi(r1?fmt(r1.burn1h,2)+"×":"—","احتراق ساعة","Burn rate 1h")+
+    kpi(r9?fmt(r9.stats.mttrMeanMin,1)+" "+L("دقيقة","min"):"—","MTTR حوادث","Incident MTTR")+
+    kpi(r2?className(r2.overall):"—","تصنيف DORA (تعليمي)","DORA class (educational)")+
+    kpi(r3?r3.pipeline.bottleneck:"—","عنق زجاجة الخط","Pipeline bottleneck")+
+    kpi(r5?fmt(r5.cocomo.effortPM,1)+" "+L("شخص-شهر","PM"):"—","جهد COCOMO مبسط","COCOMO effort (simplified)")+
+    kpi(r7?fmt(r7.testing.mutationScorePct,1)+"%":"—","درجة طفرات","Mutation score")+
+    kpi(r4?fmt(r4.availability.availabilityPct,4)+"%":"—","توفر MTBF/MTTR","MTBF/MTTR availability")+
+    kpi(r6?fmt(r6.quality.maintainabilityIndex,1):"—","مؤشر صيانة مبسط","Maintainability index (simplified)")+
+    kpi(r8?fmt(r8.replicas,0):"—","نسخ سعة مطلوبة","Capacity replicas needed");
+  var vals=[],labs=[];
+  if(r1){vals.push(Math.max(0,Math.min(100,r1.budgetRemainingPct)));labs.push(L("ميزانية (0–100)","Budget (0–100)"));}
+  if(r2){vals.push(r2.averageScore*25);labs.push("DORA");}
+  if(r7){vals.push(r7.testing.statementCoveragePct);labs.push(L("تغطية","Coverage"));
+         vals.push(r7.testing.mutationScorePct);labs.push(L("طفرات","Mutation"));}
+  if(results.m10){vals.push(100-results.m10.score);labs.push(L("أمان إصدار","Release safety"));}
+  drawBars($("dashChart"),labs,vals);
+}
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function flatten(obj,prefix,rows){
+  Object.keys(obj||{}).forEach(function(k){
+    var v=obj[k],key=prefix?prefix+"."+k:k;
+    if(v&&typeof v==="object"&&!Array.isArray(v))flatten(v,key,rows);
+    else rows.push([key,Array.isArray(v)?JSON.stringify(v):v]);
+  });
+}
+function csvCell(c){
+  if(c===null||c===undefined)return '""';
+  if(typeof c==="number"&&!isFinite(c))return '""';
+  var s=String(c);
+  if(typeof c==="string"&&/^[=+\-@\t\r]/.test(s))s="'"+s; /* neutralize spreadsheet formulas */
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+$("exportCsv").addEventListener("click",function(){
+  var rows=[["module","metric","value"]];
+  MODULES.forEach(function(m){var flat=[];flatten(results[m.id]||{}, "",flat);
+    flat.forEach(function(r){rows.push([m.id,r[0],r[1]]);});
+    if(moduleErrors[m.id])rows.push([m.id,"error",moduleErrors[m.id]]);});
+  var csv="\uFEFF"+rows.map(function(r){return r.map(csvCell).join(",");}).join("\n");
+  download("lab84-results.csv",csv,"text/csv;charset=utf-8");
+  var partial=Object.keys(moduleErrors).length>0;
+  logEvent(partial?"صدّرت النتائج CSV (جزئية: وحدات بخطأ موسومة)":"صدّرت النتائج CSV",
+           partial?"Exported results as CSV (partial: errored modules marked)":"Exported results as CSV");
+});
+$("exportJson").addEventListener("click",function(){
+  download("lab84-results.json",JSON.stringify(
+    {lab:"LAB 84",generatedAt:new Date().toISOString(),results:results,errors:moduleErrors},null,2),
+    "application/json");
+  var partial=Object.keys(moduleErrors).length>0;
+  logEvent(partial?"صدّرت النتائج JSON (جزئية: أخطاء موسومة)":"صدّرت النتائج JSON",
+           partial?"Exported results as JSON (partial: errors marked)":"Exported results as JSON");
+});
+/* language */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-ar]").forEach(function(el){
+    el.textContent=lang==="ar"?el.getAttribute("data-ar"):el.getAttribute("data-en");});
+  $("langBtn").textContent=lang==="ar"?"English":"العربية";
+  $("langBtn").setAttribute("aria-label",L("تبديل اللغة","Switch language"));
+  document.title=L("LAB 84 — مختبر هندسة البرمجيات وDevOps وموثوقية الأنظمة (SRE) | المطور مرتضى",
+                   "LAB 84 — Software Engineering, DevOps & SRE Lab | Developer Mortada");
+  $("chatInput").placeholder=L("اسأل صابونة عن المختبر…","Ask Sabouna about the lab…");
+  $("chatInput").setAttribute("aria-label",L("اسأل صابونة","Ask Sabouna"));
+  $("sabounaBtn").setAttribute("aria-label",L("صابونة AI","Sabouna AI"));
+  $("sabounaPanel").setAttribute("aria-label",L("صابونة AI","Sabouna AI"));
+  $("sabClose").setAttribute("aria-label",L("إغلاق","Close"));
+  $("dashChart").setAttribute("aria-label",L("رسم لوحة المؤشرات","Dashboard chart"));
+  $("eventLog").setAttribute("aria-label",L("سجل الأحداث","Event log"));
+  $("chatLog").setAttribute("aria-label",L("محادثة صابونة","Sabouna conversation"));
+  renderLog();
+  var saved={};
+  document.querySelectorAll("[data-mid]").forEach(function(el){
+    saved[el.getAttribute("data-mid")+"_"+el.getAttribute("data-fid")]=el.value;});
+  renderModules();
+  Object.keys(saved).forEach(function(id){var el=$(id);if(el)el.value=saved[id];});
+  computeAll();renderSuggestions();
+}
+$("langBtn").addEventListener("click",function(){
+  lang=lang==="ar"?"en":"ar";applyLang();
+  logEvent("بدّلت اللغة","Switched language");
+});
+/* Sabouna assistant */
+var chatHistory=[];
+function addMsg(text,who){
+  var d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+  var log=$("chatLog");log.appendChild(d);
+  while(log.children.length>100)log.firstChild.remove();
+  log.scrollTop=log.scrollHeight;
+}
+function pushHistory(role,content){
+  chatHistory.push({role:role,content:content});
+  if(chatHistory.length>100)chatHistory.splice(0,chatHistory.length-100);
+}
+function localAnswer(q){
+  var s=q.toLowerCase(),r1=results.m1,r2=results.m2,r3=results.m3,r10=results.m10;
+  if(/من أنت|ما اسمك|من صنعك|من طورك|who are you|your name|who made you|who developed you/.test(s))
+    return L("أنا صابونة AI، مساعدة مختبر LAB 84، من تطوير المطور مرتضى / Developer Mortada.",
+             "I am Sabouna AI, the LAB 84 assistant, developed by المطور مرتضى / Developer Mortada.");
+  var unavailable=function(n){return L("قيمة الوحدة "+n+" غير متاحة حالياً لأن مدخلاتها غير صالحة — صحّحها في الوحدة "+n+" أولاً ثم اسألني مجدداً.",
+    "Module "+n+" value is unavailable because its inputs are currently invalid — fix module "+n+" first, then ask again.");};
+  if(/ميزاني|\bbudget\b|\bslo\b|احتراق|\bburn\b/.test(s)){
+    if(!r1)return unavailable(1);
+    var alertAr={page:"استدعاء فوري",warn:"تحذير",ok:"طبيعي"}[r1.alert];
+    return L("ميزانية الخطأ المتبقية الآن "+fmt(r1.budgetRemainingPct,1)+"%، ومعدل احتراق الساعة "+fmt(r1.burn1h,2)+"×، وحالة التنبيه: "+alertAr+".",
+             "Error budget remaining is now "+fmt(r1.budgetRemainingPct,1)+"%, 1h burn rate is "+fmt(r1.burn1h,2)+"×, alert state: "+r1.alert+".");}
+  if(/\bdora\b|نشر|\bdeploy/.test(s)){
+    if(!r2)return unavailable(2);
+    return L("تصنيف DORA التعليمي الحالي: "+className(r2.overall)+" (متوسط "+fmt(r2.averageScore)+"/4).",
+             "Current educational DORA class: "+r2.overall+" (average "+fmt(r2.averageScore)+"/4).");}
+  if(/عنق الزجاجة|\bbottleneck\b|\bpipeline\b|خط الإنتاج|خطوات الخط/.test(s)){
+    if(!r3)return unavailable(3);
+    return L("عنق زجاجة الخط: "+r3.pipeline.bottleneck+"، والإنتاجية القصوى "+fmt(r3.pipeline.throughputPerDay,1)+" خط/يوم.",
+             "Pipeline bottleneck: "+r3.pipeline.bottleneck+", max throughput "+fmt(r3.pipeline.throughputPerDay,1)+" pipelines/day.");}
+  if(/مخاطر|\brisk\b|إصدار|\brelease\b/.test(s)){
+    if(!r10)return unavailable(10);
+    return L("درجة مخاطر الإصدار المختبرية: "+fmt(r10.score,1)+"/100 ("+className(r10.band)+"). "+r10.action,
+             "Lab-defined release risk: "+fmt(r10.score,1)+"/100 ("+r10.band+"). "+r10.action);}
+  if(/مرحبا|\bhello\b|\bhi\b|سلام عليكم/.test(s))
+    return L("أهلاً! أنا صابونة AI. اسألني عن ميزانية الخطأ أو DORA أو عنق الزجاجة أو مخاطر الإصدار، أو أي سؤال عام.",
+             "Hi! I am Sabouna AI. Ask me about the error budget, DORA, the bottleneck, release risk, or any general question.");
+  return null;
+}
+function renderSuggestions(){
+  var qs=[L("كم ميزانية الخطأ المتبقية؟","How much error budget remains?"),
+          L("ما تصنيف DORA الحالي؟","What is the current DORA class?"),
+          L("أين عنق زجاجة الخط؟","Where is the pipeline bottleneck?"),
+          L("ما مخاطر الإصدار؟","What is the release risk?")];
+  $("sugg").innerHTML="";
+  qs.forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;
+    b.addEventListener("click",function(){$("chatInput").value=q;sendChat();});
+    $("sugg").appendChild(b);});
+}
+function sendChat(){
+  var q=$("chatInput").value.trim();if(!q)return;
+  $("chatInput").value="";addMsg(q,"me");
+  pushHistory("user",q);
+  var local=localAnswer(q);
+  if(local){addMsg(local,"bot");pushHistory("assistant",local);return;}
+  addMsg(L("…جاي أفكر","…thinking"),"bot");
+  var thinking=$("chatLog").lastChild;
+  var ctrl=window.AbortController?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+  fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    signal:ctrl?ctrl.signal:undefined,
+    body:JSON.stringify({message:q,project:"LAB 84 Software Engineering SRE DevOps",
+      lang:lang,history:chatHistory.slice(-10)})
+  }).then(function(res){if(timer)clearTimeout(timer);
+    if(!res.ok)throw new Error("http "+res.status);return res.json();})
+  .then(function(data){
+    var reply=data&&data.reply?String(data.reply):
+      L("وصل رد فارغ — جرّب صياغة أخرى.","Empty reply received — try rephrasing.");
+    thinking.textContent=reply;pushHistory("assistant",reply);
+  }).catch(function(){
+    if(timer)clearTimeout(timer);
+    thinking.textContent=L("تعذر الوصول إلى صابونة الآن — تحقق من الاتصال وجرّب مجدداً. الأسئلة المحلية عن المختبر تعمل بلا اتصال.",
+      "Could not reach Sabouna right now — check your connection and try again. Local lab questions work offline.");
+  });
+}
+$("chatSend").addEventListener("click",sendChat);
+$("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendChat();});
+function setPanel(open){
+  var p=$("sabounaPanel");p.classList.toggle("open",open);
+  $("sabounaBtn").setAttribute("aria-expanded",open?"true":"false");
+  if(open){
+    if(!$("chatLog").children.length)
+      addMsg(L("أهلاً! أنا صابونة AI، مساعدتك في مختبر LAB 84. اسألني عن أرقام المختبر الحية أو أي سؤال عام.",
+               "Hi! I am Sabouna AI, your assistant in LAB 84. Ask me about the live lab numbers or any general question."),"bot");
+    $("chatInput").focus();
+  }else $("sabounaBtn").focus();
+}
+$("sabounaBtn").addEventListener("click",function(){
+  setPanel(!$("sabounaPanel").classList.contains("open"));});
+$("sabClose").addEventListener("click",function(){setPanel(false);});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("sabounaPanel").classList.contains("open"))setPanel(false);});
+document.addEventListener("pointermove",function(e){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.querySelectorAll(".pupil").forEach(function(p){
+    var r=p.parentElement.getBoundingClientRect();
+    var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    var d=Math.hypot(dx,dy)||1,m=Math.min(4,d/40);
+    p.style.transform="translate("+(dx/d*m)+"px,"+(dy/d*m)+"px)";
+  });
+});
+/* animated background: visible immediately, DPR<=1.5, pauses when hidden */
+(function(){
+  var cv=$("bgCanvas"),ctx=cv.getContext("2d");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pts=[],W=0,H=0,raf=null;
+  function resize(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=Math.min(70,Math.floor(W*H/26000));
+    pts=[];for(var i=0;i<count;i++)pts.push({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+      r:1+Math.random()*1.8,c:["#34d399","#38bdf8","#a78bfa"][i%3]});
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;
+    });
+    for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){
+      var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+      if(d2<110*110){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle="rgba(56,189,248,"+(0.16*(1-d2/12100))+")";ctx.stroke();}
+    }
+    if(!reduced&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  resize();frame();
+  window.addEventListener("resize",function(){resize();if(reduced)frame();});
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=null;}
+    else if(!reduced&&!raf)raf=requestAnimationFrame(frame);
+  });
+})();
+applyLang();
+logEvent("فتحت مختبر LAB 84","Opened LAB 84");
+var resizeTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(resizeTimer);resizeTimer=setTimeout(computeAll,150);});
+</script>
+</body>
+</html>
